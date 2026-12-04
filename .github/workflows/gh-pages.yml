@@ -1,35 +1,68 @@
+# Build the Hugo site and deploy it with the official GitHub Pages flow.
+#
+# - Pull requests only build (catches broken config/theme before merge).
+# - Pushes to main build and deploy; no personal token or gh-pages branch is
+#   needed: deploy-pages authenticates with a short-lived OIDC token.
+# - Repo setting required once: Settings → Pages → Source = "GitHub Actions".
 name: Deploy Hugo site to Pages
+
 on:
   push:
     branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+# Least privilege by default; the deploy job widens only what it needs.
+permissions:
+  contents: read
+
+# Never run two deployments at once, but let a running one finish.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Pinned so a new Hugo release cannot break the site unannounced.
+  # Bump deliberately and check the build output.
+  HUGO_VERSION: "0.171.0"
 
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pages: write
-      id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          submodules: true      # fetch theme if added as a submodule
-          fetch-depth: 0
+          submodules: recursive # the theme is a git submodule
+          persist-credentials: false
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "latest"
+          hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
       - name: Build
-        run: hugo --minify
+        # --panicOnWarning turns template/config warnings into CI failures.
+        run: hugo --gc --minify --panicOnWarning
 
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
-          github_token: ${{ secrets.MY_RELEASE_PLEASE_TOKEN }}
-          publish_dir: ./public
-          publish_branch: gh-pages
-          cname: fadi.asbih.com
+          path: ./public
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # publish to Pages
+      id-token: write # OIDC token used by deploy-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
