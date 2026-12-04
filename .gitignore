@@ -1,0 +1,9 @@
+# Hugo build output — CI builds and deploys it; never commit it
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Editor / OS noise
+.idea/
+.vscode/
+.DS_Store
