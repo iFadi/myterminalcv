@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Terminal icon for fadi.asbih.com: ">_" prompt in the site's pink on black -->
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="#111111" stroke="#ff6b9a" stroke-width="16"/>
+  <path d="M136 160 L248 256 L136 352" fill="none" stroke="#ffc0cb" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="272" y="326" width="128" height="48" rx="12" fill="#ffffff"/>
+</svg>

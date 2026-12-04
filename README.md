@@ -11,7 +11,7 @@ Source of my terminal-style online CV at **<https://fadi.asbih.com>**, built wit
 | `config.yml` | All CV content (whois, work, education, languages, …) and theme settings |
 | `themes/terminalcv/` | Theme, as a git submodule |
 | `layouts/` | Site-level template overrides (take precedence over the theme) |
-| `static/` | Files copied verbatim into the site (e.g. `CNAME`) |
+| `static/` | Files copied verbatim into the site: `CNAME`, favicons, `site.webmanifest` |
 | `.github/workflows/gh-pages.yml` | Build on every PR; build + deploy to GitHub Pages on `main` |
 
 ## Local development
@@ -39,6 +39,15 @@ token, no `gh-pages` branch). The build runs with `--panicOnWarning`, so
 deprecated template calls fail CI instead of breaking a future deploy.
 
 Repository setting: **Settings → Pages → Source: GitHub Actions**.
+
+## Icons
+
+`static/favicon.svg` is the master terminal icon (`>_` on black). The PNG
+sizes and `favicon.ico` the theme links were rendered from it (headless
+Chromium, then `magick favicon-16x16.png favicon-32x32.png favicon-48x48.png
+favicon.ico`). `safari-pinned-tab.svg` is the monochrome variant; its colour
+and the Windows tile colour are `params.favicon` in `config.yml`. Re-render all
+sizes whenever the master changes.
 
 ## Maintenance
 

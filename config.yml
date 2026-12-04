@@ -39,6 +39,9 @@ params:
   # startxLocation: https://example.com
   # useLess: true
   listLS: true
+  favicon:
+    mask: "#ff6b9a"          # Safari pinned-tab colour
+    msapplication: "#000000" # Windows tile colour
   #exitLocation: "about:blank"
   exitMessage: "[Session completed, the browser window can be safely closed]"
   source: true
@@ -120,22 +123,22 @@ params:
     details:
       - jobTitle: System Administrator
         color: red
-        company: "-"
-        location: Leibniz University Hanover, Germany
+        company: Leibniz University Hannover — elsa
+        location: Hannover, Germany
         date: August 2014 - Present
         description: System Administrator in the eLearning Service Abteilung (elsa)
 
       - jobTitle: Freelance Developer
         color: purple
-        company: "-"
+        company: Self-employed
         location: Jerusalem
         description: Freelance web developer and system administrator
         date: Since 2014
 
       - jobTitle: Student Assistant
         color: teal
-        company: "-"
-        location: Leibniz University Hanover, Germany
+        company: Leibniz University Hannover — elsa
+        location: Hannover, Germany
         date: May 2009 - May 2014
         description: |
           eLearning Service Abteilung (elsa).
@@ -144,7 +147,7 @@ params:
 
   education:
     details:
-      - courseName: B.Sc in Computer Science, Leibniz University Hanover, Germany
+      - courseName: B.Sc. in Computer Science, Leibniz University Hannover, Germany
         color: red
         date: 2008 - 2013
         description: Thesis - "Implementing and Evaluating Congestion Control Algorithm in Car-Adhoc-Networks"
